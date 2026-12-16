@@ -264,8 +264,9 @@
          LAREAT = LAREAM + LAREAB
          LAI = LAREAT*POPAREA*1.0E-4
 ! CALCULATE CHANGES IN MAINSTEM AND BRANCH LENGTHS AND DRY WEIGHTS.
-         IF((MG.GT.4.AND.RSTAGE.LT.2.0).OR.                            &
-            (MG.EQ.4.AND.RSTAGE.LE.2.0)) THEN
+         !IF((MG.GT.4.AND.RSTAGE.LT.2.0).OR.                            &
+         !   (MG.EQ.4.AND.RSTAGE.LE.2.0)) THEN
+         IF(RSTAGE.LE.(PARM(16))) THEN !EJ: Assuming MG is reflected in RSTAGE prediction. Using PARM(16) as the threshold for vegetative growth
             ADMH = PDMH*PERIOD
          ELSE
             ADMH = 0.0

@@ -5,17 +5,17 @@
 !***********************************************************************
 module common_block 
 
-!DEC$ ATTRIBUTES DLLEXPORT:: / ShootR /
-!DEC$ ATTRIBUTES DLLEXPORT:: / shtR_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / Weath /
-!DEC$ ATTRIBUTES DLLEXPORT:: / grid_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / nodal_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / elem_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / bound_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / time_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / module_public /
-!DEC$ ATTRIBUTES DLLEXPORT:: / DataFilenames /
-!DEC$ ATTRIBUTES DLLEXPORT:: / Materials /
+!DEC$ ATTRIBUTES DLLIMPORT:: / ShootR /
+!DEC$ ATTRIBUTES DLLIMPORT:: / shtR_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / Weath /
+!DEC$ ATTRIBUTES DLLIMPORT:: / grid_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / nodal_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / elem_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / bound_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / time_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / module_public /
+!DEC$ ATTRIBUTES DLLIMPORT:: / DataFilenames /
+!DEC$ ATTRIBUTES DLLIMPORT:: / Materials /
 
 Parameter(NumNPD = 4000, NumElD = 3500, NumBPD = 600, NSeepD = 2,      &
     NumSPD = 30, NumSD = 10, NDrainD = 2, NumDR = 30,                  &
