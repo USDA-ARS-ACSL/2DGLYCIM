@@ -3,9 +3,8 @@
 *     2DSOIL  - Numerical model of two-dimensional soil environment    *
 *                           for field crops with soybean model		 *
 *																	 *
-*						 Release 3.1.3.0							     *
+*						 Release 3.1.3.1  9/18/2026 			     *
 *||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*
-
 	!DEC$ ATTRIBUTES DLLIMPORT:: Crop
       
 	Include 'public.ins'
@@ -35,9 +34,7 @@ C SetSurfaceH --  reading hourly weather
      !   ((HourlyWeather+DailyWeather).eq.0))then
               Write (*,*) "error in weather file type"
         Endif
-        if (time>38533.8) then
-          iii=1
-        endif
+
       if (HourlyWeather.eq.1) Call SetSurfaceH()
       if (DailyWeather.eq.1) Call SetSurfaceD()                         
       Call SetTDB()
@@ -72,7 +69,7 @@ cccz surface water
       Call GasMover()
 
 C      Call MacroChem()
-c      Call Water_Mass_Balance() 
+C      Call Water_Mass_Balance() 
       if (outputSoilYes.gt.0) then 
          Call Output()
         endif

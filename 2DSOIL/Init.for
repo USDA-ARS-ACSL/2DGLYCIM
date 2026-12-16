@@ -3,7 +3,7 @@
       Include 'puweath.ins'
       Include 'puplant.ins'
       
-      Character*10 Sowing,Emerge,Ending,Date4,Date1  ! date1 is dummy for beginDay until we modify the itnerface
+      Character*10 Sowing, Emerge,  Ending, Date4,Date1  ! date1 is dummy for beginDay until we modify the itnerface
 	Character*256 RootName,T1,T2
       Character*256 extract_path, path,logFile
       Character*80 Indates,test

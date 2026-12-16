@@ -1,14 +1,14 @@
 cdt ToDo - simplyfy common blocks so only variables needed in plant model
 cdt ToDo May 2016 added VarBW_old for debugging purposes can be removed later
 c   will be transferred.  
-      !DEC$ ATTRIBUTES DLLIMPORT::/module_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/bound_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/DataFilenames/
-      !DEC$ ATTRIBUTES DLLIMPORT::/time_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/grid_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/nodal_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/elem_public/
-      !DEC$ ATTRIBUTES DLLIMPORT::/materials/
+      !DEC$ ATTRIBUTES DLLEXPORT::/module_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/bound_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/DataFilenames/
+      !DEC$ ATTRIBUTES DLLEXPORT::/time_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/grid_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/nodal_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/elem_public/
+      !DEC$ ATTRIBUTES DLLEXPORT::/materials/
       
 cwsun - in the time_public to add tmpday and dayofyear to transfer to crop section
 cwsun - in the materials block FracClay(NMatD) need to transfer to crop section (phenology)

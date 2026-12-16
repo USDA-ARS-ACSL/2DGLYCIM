@@ -102,9 +102,9 @@ C
         CodeS(n)=idummy(2)
         CodeT(n)=idummy(3)      !CodeT=1 means constant temperature
         CodeG(n)=idummy(4)      !CodeG=1 means constant gas concentration
-        Do j=1,4
-          If(idummy(j).ne.0) Movers(j)=1
-        Enddo
+!        Do j=1,4
+!          If(idummy(j).ne.0) Movers(j)=1
+!        Enddo
       Enddo
 C
 C  Reading seepage face information

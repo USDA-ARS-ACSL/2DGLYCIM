@@ -83,18 +83,18 @@ c inputs hourly data
       Include 'puweath.ins'
       Include 'PuSurface.ins'
 
-      Parameter (PERIOD =1./24.)
+      !Parameter (PERIOD =1./24.)
       integer jday,m,CurYear,Modnum, ThisYear,
      &         isol, HOUR, iperd
       double precision St,t, GAMMA_psy
       real Interval, HRAIN,HSR,HTEMP, HTEMPY,HWIND,Rel_Humid,
-     &     BEERS 
+     &     BEERS, PERIOD 
       character*10 date
       Common /weatherH/ il,im,HRAIN(24),HSR(24),HTEMP(24),HTEMPY(24), 
      &     HWIND(24), Rel_Humid(24),isol,Date1,ModNum,
      &     Interval, TWET(24),TDRY(24), AVP(24), GAMMA_psy(24),
-     &     SVPW(24), TMAX,BEERS(24)
-C check for TMin in public.ins      
+     &     SVPW(24), TMAX,BEERS(24),PERIOD
+C  TMin is in public.ins      
       Dimension CLIMAT(20),SDERP(9),SINALT(24),SINAZI(24),HRANG(24),
      &           SARANG(24),
      &           SOLALT(24),SOLAZI(24),
@@ -144,7 +144,8 @@ c
         tNext(ModNum)=time
         Interval=1.0D0/24.0D0
         IRAV=3.5D0 !default for autoirrigate
-
+        PERIOD=1./24.0
+        
 c
       im=160
       il=0
@@ -179,7 +180,7 @@ C
 c     if the BC for solute are 0 in the grid file, movers(2) at this point
 c     will also be 0 such that ISOL will be 0, removed movers(2)
       ISOL=NumSol*(MSW4)
-      AutoIrrigAmt=IRAV*BIR
+      AutoIrrigAmt=IRAV*BIR*24.0
 cdt  9/10/2014 added CO2 as a weather variable. Made this line consistent
 Cdt   with the same line from the daily weather file 
 CDT    TODO this needs to be tested fully
@@ -302,7 +303,10 @@ c..................... Routine calculations
 
 
 c..................... Input daily data
-   11 If((linput.eq.1).OR.idint(t+St).eq.(JDAY+1)) then
+C Keep the crop date current, but change the weather rows only at tNext.
+   11 JDAY=idint(t+St)
+      If(Abs(Time-tNext(ModNum)).lt.0.001*Step.or.lInput.eq.1) then
+      If(linput.eq.1.or.ITIME.eq.24) then
       
       tAtm=t          !insure we call the weather code the next step
       
@@ -331,7 +335,7 @@ C          Read(5,*,ERR=10) JDAY,HOUR, DATE1, (CLIMAT(i),i=1,NCD)
 c    SInce some routines need the day of the calendar year we need a variable to hold this
 C    since the julian day is referenced to a time longer in the past
            ThisYear=CurYear(date)
-           write (date,'("01/01/",i4.4)') ThisYear  
+           write (date,'("12/31/",i4.4)') ThisYear-1  
            DayOfYear=JDAY-julday(date)
         
            HSR(M)=max(0.0,climat(1))*BSOLAR/3600  ! convert to watts m-2 hard 
@@ -438,7 +442,7 @@ C
         Do I = 2,5
           N = I - 1
           J = I + 4
-          D11 = N*0.01721*JDAY
+          D11 = N*0.01721*DayOfYear
           DEC = DEC + SDERP(I)*SIN(D11) + SDERP(J)*COS(D11)
         Enddo
         DEC = DEC*DEGRAD
@@ -839,9 +843,8 @@ c........................End of daily calculations
 C
 C     Further we have hourly calculations
 
-C
-55    If(Abs(Time-tNext(ModNum)).lt.0.001*Step.or.lInput.eq.1) then
-          
+
+
      
        ITIME=Idint(dMOD(t+St,1.D0)/PERIOD+1)
        Do i=1, NumBP
@@ -1203,8 +1206,9 @@ c................... End of the furrow irrigation
    
 c................... This is the end of hourly calculations
       Wind=HWIND(Itime) ! save hourly value of wind to pass to crop model
-      tNext(ModNum)=Time+period
-      
+C Sahila's fix for summation of infiltration in the g05 file not matching rainfall
+      tNext(ModNum)=(dint(Time*24.0D0)+1.0D0)/24.0D0+1.0D-4
+ 
       do i=1,NumBPD
 cccz extract useful variables for surface physical processes
 cccz water input from air-mulch interface

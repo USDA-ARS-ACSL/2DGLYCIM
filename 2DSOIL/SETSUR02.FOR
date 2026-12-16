@@ -76,15 +76,15 @@ C**                                                                   **
       Include 'puweath.ins'
       Include 'PuSurface.ins'
 
-      Parameter (PERIOD =1./24.)
+      !Parameter (PERIOD =1./24.)
 c wsun put day of year in the common block (time_public)
-      integer m, CurYear, ModNum,ThisYear
+      integer jday, m, CurYear, ModNum,ThisYear
       Common /weatherD/ il,im,isol,ModNum, TMAX,Gamma_psy,
-     &   BEERS(24)
+     &   BEERS(24), PERIOD
       
-      double precision St,t
-      real gamma_psy
-      character*10 date
+      double precision St,t, Gamma_psy
+      real PERIOD
+      character*10 date,date_next,dateT
       Dimension CLIMAT(20),SDERP(9),SINALT(24),SINAZI(24),HRANG(24),
      &          SARANG(24),
      &           SOLALT(24),SOLAZI(24)
@@ -125,6 +125,7 @@ Csb: This value will be different for different gases
       NumMod=NumMod+1
       ModNum=NumMod
       tNext(ModNum) = time
+      PERIOD=1.0/24.0
      
 C
 C  First and last days
@@ -134,8 +135,6 @@ C
 c
       im=160
       il=0
-
-C   IS IT CLIMATE OR WEATHER FOLDER FILE
       Open (5,file=ClimateFile,status='old',ERR=10)
 C
 C  Read descriptors and conversion constants for weather data\
@@ -290,8 +289,8 @@ c
 c    SInce some routines need the day of the calendar year we need a variable to hold this
 C    since the julian day is referenced to a time longer in the past
         ThisYear=CurYear(date)
-        write (date,'("01/01/",i4.4)') ThisYear  
-        DayOfYear=JDAY-julday(date)
+        write (dateT,'("12/31/",i4.4)') ThisYear-1  
+        DayOfYear=JDAY-julday(dateT)
 C
 C   ADJUST UNITS FOR WEATHER DATA
 C
@@ -323,11 +322,12 @@ c   dt have to fix this later as model cannot handle freezing temperatures
             CPREC(i)=CLIMAT(4+2*MSW1+MSW2+MSW3+i)
           Enddo
         Endif
-        AutoIrrigAmt=IR   ! used in AutoIrrigation if carried out.
+        AutoIrrigAmt=IR*24.0   ! used in AutoIrrigation if carried out.
 CDT
 
       If(MSW6.gt.0) then
 c        Rel_Humid=Climat(4+2*MSW1+MSW2+MSW3+ISOL+MSW6)
+         TMIN=max(TMIN,2.0)
          Rel_Humid=min(Climat(4+2*MSW1+MSW2+MSW3+ISOL*MSW4+MSW6)
      &     /100.0,0.98)
           Rel_Humid=max(0.0,Rel_Humid)
@@ -371,7 +371,7 @@ C  CALCULATE DAYLENGTH
 C
 	  DLNGMAX = ACOS((-0.014544 - D12)/D13)*7.639437
 C       7.6394 = 180/3.1416/360*24*2
-        END IF 
+        END IF ! end if lInput=1
  
 C  CALCULATE SOLAR DECLINATION
 C
@@ -457,7 +457,8 @@ C
         IHPERD = IPERD/2
         Do 20, J = 1,IHPERD
           HRANG(J) = PI/12.0*(12 - J + 0.5)
- 20     HRANG(IPERD - J + 1) = HRANG(J)
+          HRANG(IPERD - J + 1) = HRANG(J)
+20      Continue
         DDIf = DAYLNG - (2.0*IfIX(DAYLNG/2))
         IUP = 13 - IfIX(DAYLNG/2)
         IDN = 12 + (13 - IUP)
@@ -494,17 +495,18 @@ c  radiation between dawn and dusk  can be 0 so need to adjust WATTSM for this
        enddo
 c..................... Temperature and vapour pressure submodel
 C
-C  READ NEXT DAY'S DATA FROM WEATHER FILE ***
+C  READ NEXT DAY'S DATA FROM WEATHER FILE - to get nighttime air temperature***
 C
         il=il+1
-        Read (5,*,ERR=10,iostat=IOSTAT) MDAY, date,(CLIMAT(i),i=1,NCD)
+        Read (5,*,ERR=10,iostat=IOSTAT) MDAY, date_next,
+     &     (CLIMAT(i),i=1,NCD)
         if (iostat<0) then
           write(*,*) 'Premature end of weather file'
           stop
         endif
 
 c       Minimum tomorrow temperature
-        MDAY=Julday(date)
+        MDAY=Julday(date_next)
         If (MDAY.LT.JDLAST) then
           TMINT = MAX((CLIMAT(3) - ATEMP)/BTEMP,2.0)
         Else
@@ -640,7 +642,7 @@ C  AND THE SLOPE OF THE RELATIONSHIP AT THAT POINT
 C
         Do 80, I = 1,IPERD
           SVPA = 0.61*EXP((17.27*TAIR(I))/(TAIR(I) + 237.3))
-          DEL(I) = (0.61*EXP((17.27*(TAIR(I) + 1.))
+          DEL(I) = (0.61078*EXP((17.27*(TAIR(I) + 1.))
      &   /(TAIR(I) + 1.0 + 237.3))) - SVPA
 C
 C  CALCULATE WATER VAPOR PRESSURE DEFICIT
@@ -842,10 +844,20 @@ c........................End of daily calculations
 C
 C     Further we have hourly calculations
 C
+cdt check if we need lInput here as in the glycim version
 55    If(abs(time-tNext(ModNum)).lt.0.001*Step) then
-          
-c 55    If(abs(t-tAtm).gt.St) goto 1001
-        ITIME=int(MOD(t+St,1.)/PERIOD+1)
+
+
+        ITIME=int(MOD(t+St,1.D0)/PERIOD+1.0)
+        
+C initialize boundary values to 0
+         Do i=1, NumBP
+         do j=1, 4
+           if (j.lt.4) VarBW(i,j)=0.0
+           VarBT(i,j)=0.0
+         Enddo
+      Enddo
+
 C
 C  FOR DAYLIGHT PERIODS:
 C  CALCULATE NET UPWARD LONG-WAVE RADIATION ***
@@ -900,13 +912,7 @@ c
 cccz Dennis: your basic assumption is horizontal distance from origin in the input is not sorted
 cccz so if you use KS, then use the surface node index / node index based on KS
 C
-C initialize boundary values to 0
-         Do i=1, NumBP
-         do j=1, 4
-           if (j.lt.4) VarBW(i,j)=0.0
-           VarBT(i,j)=0.0
-         Enddo
-      Enddo
+
 
 cccz -------------------------------------------------------------------------------------
 cccz Dennis, please check here
@@ -950,7 +956,7 @@ C See eqn 5.11 of http://mepas.pnnl.gov/mepas/formulations/source_term/5_0/5_13/
      &     - (2.3668*TAIR(ITIME))))
      &     + (VPD(ITIME)*109.375*(1.0 + (0.149*WIND*D12))))
      &      /((DEL(ITIME)/GAMMA_psy) + 1.0)
-
+     
 c
 c  IF THE NODE IS EXPOSED THEN
 c
@@ -1005,7 +1011,7 @@ C   HAS NOT YET EMERGED AND COVER =0
         If (COVER.le.0.) then
           WATPL=0.0
         Else
-          WATPL = WATTSM(ITIME)*RADINT(ITIME)/COVER
+          WATPL = WATTSM(ITIME) !*RADINT(ITIME)/COVER /dt don't need when used in 2dsoil
         Endif
 C
 C   CALCULATE NET RADIATION ON THE CROP
@@ -1087,11 +1093,12 @@ c  AND THEIR LATERAL COORDINATES
 c
       Do 95 i=1,ic
         PSh=FSh(i,xBSTEM,SHADE,xS,ic)
-        n=kS(i)
-        k=codeT(n)
-        Varbt(kS(i),4)=0.0
-        VarBT(kS(i),3)=0.0
-        VarBT(kS(i),2)=0.0
+        n_sur=kS(i)
+        n=KXB(n_sur)
+        k=codeT(n_sur)
+        VarBt(n_sur,4)=0.0
+        VarBT(n_sur,3)=0.0
+        VarBT(n_sur,2)=0.0
 
         If (k.eq.-4) then
 C     if node is exposed         
@@ -1103,50 +1110,50 @@ C     if node is exposed
 * RNS*3600*24/10000 is total energy going to soil in J day-1 cm-2
 C           FELWR=max(0.0,(tmpr(i)-TairN)*40.6)
 c           If (VarBW(i,2).ge.0.0.and.RNS.gt.0.0) then
-                VarBT(kS(i),4)=RNS*3600.0*24.0/10000.0
+                VarBT(n_sur,4)=RNS*3600.0*24.0/10000.0
 
 *  calculate convected heat  if soil is warmer than air
 * FELWR should be zero when TAirN is warmer than soil
-              if(tmpr(kS(i)).GT.TAirN) then
-                VarBT(kS(i),2)=+FCSH+FELWR
-                VarBT(kS(i),3)=VarBT(kS(i),2)*TAirN
+              if(tmpr(n).GT.TAirN) then
+                VarBT(n_sur,2)=+FCSH+FELWR
+                VarBT(n_sur,3)=VarBT(n_sur,2)*TAirN
               endif
 C See if sensible heat transport works here in canopy              
               TFac=((0.058+1.7e-4*TAirN)+
      !            (0.052*EXP(.058*TAirN)))*0.004184*3600.0*24.0
-               VarBT(kS(i),2)=VarBT(kS(i),2)+TFac
-               VarBT(kS(i),3)=VarBT(kS(i),3)+TFac*TairN
+               VarBT(n_sur,2)=VarBT(n_sur,2)+TFac
+               VarBT(n_sur,3)=VarBT(n_sur,3)+TFac*TairN
 
          else
                     
 *  the amount of heat added to the soil
 *     is determined by air temperature.
 *  units are millcal cm-2 sec-1 C-1
-               VarBT(kS(i),2)=((0.058+1.7e-4*TAirN)+
+               VarBT(n_sur,2)=((0.058+1.7e-4*TAirN)+
      !                  (0.052*EXP(.058*TAirN)))
 * the first term is thermal conductivity of the air. 
 * the second term is the conductivity of water vapor
 * Change units to Joules cm-2 d-1
 
-               VarBT(kS(i),2)=VarBT(kS(i),2)*0.004184*3600.0*24.0
-               VarBT(kS(i),3)=VarBT(kS(i),2)*TairN
+               VarBT(n_sur,2)=VarBT(n_sur,2)*0.004184*3600.0*24.0
+               VarBT(n_sur,3)=VarBT(n_sur,2)*TairN
 
 Cdt and a part for radiative transfer               
-               if(tmpr(kS(i)).GT.TAirN) then
-                 VarBT(kS(i),2)=VarBT(kS(i),2)+(FCSH+FELWR)
-                 VarBT(kS(i),3)=VarBT(kS(i),3)+(FCSH+FELWR)*TAirN
+               if(tmpr(n).GT.TAirN) then
+                 VarBT(n_sur,2)=VarBT(n_sur,2)+(FCSH+FELWR)
+                 VarBT(n_sur,3)=VarBT(n_sur,3)+(FCSH+FELWR)*TAirN
                   endif
 c assume 5% of radiation reaches soil surface through canopy              
               fact=1.0-BEERS(ITIME)
               if (fact.LE.0) fact=0
               if (fact.GT.1.0) fact=1.0
-              VarBT(kS(i),4)=fact*RNS*3600.0*24.0/10000.0
+              VarBT(n_sur,4)=fact*RNS*3600.0*24.0/10000.0
               
 *  units are now J cm-2 d-1
 * end if for crop canopy
           Endif
  
-          VarBT(kS(i),1)=TAirN
+          VarBT(n_sur,1)=TAirN
         Endif
 95    Continue
 C ...............End of heat balance
@@ -1173,8 +1180,8 @@ c................... Gas movement
  
 c................... End gas movement      
 c................... This is the end of hourly calculations
-      tNext(ModNum)=tNext(ModNum)+PERIOD
-      
+       tNext(ModNum)=(dint(Time*24.0D0)+1.0D0)/24.0D0+1.0D-4
+
       do i=1,NumBPD
 cccz extract useful variables for surface physical processes
 cccz water input from air-mulch interface

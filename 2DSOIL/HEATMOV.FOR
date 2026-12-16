@@ -3,7 +3,7 @@
       Double precision A,B,C,P,Sum
       Double precision dt,t
       Real VSind, VClay, VOrgM, ThTot
-      Integer tKod
+      Integer tKod, Nlevel
       Dimension A(MBandD,NumNPD),B(NumNPD),F(NumNPD),DS(NumNPD) 
       Common /HeatM/ ThOld(NumNPD),
      !                NLevel,dt,
@@ -20,6 +20,7 @@ C
 C  Initialization here
 C          
       Nlevel=1
+      If(epsi_heat.lt.0.999) NLevel=2      
       Do i=1,NMat
         VSind(i)=BlkDn(i)*FracSind(i)/2.65
         VClay(i)=BlkDn(i)*FracClay(i)/2.65

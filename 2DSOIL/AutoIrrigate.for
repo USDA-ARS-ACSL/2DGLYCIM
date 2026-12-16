@@ -8,12 +8,14 @@ C it is called once a day, at 5:00 am
        include 'public.ins'
        include 'puweath.ins'
        include 'PuSurface.ins'
-       Parameter (PERIOD =1./24.)
-       
+ 
+
        Real ThetaAvail50, ThetaFull50,AvailWaterRatio
        Real Thi, Thj, Thl, ThFl_i,ThFl_j, ThFl_l
        Real Bii(3),Cii(3), AE, Sum1, Sum2
-       Integer i, j, l
+       Double Precision PERIOD
+       Integer i, j, l 
+       Parameter (PERIOD =1./24.)
        Common /Auto/ ModNum
        
        
@@ -25,7 +27,7 @@ C  Initialize
 C
         NumMod=NumMod+1
         ModNum=NumMod
-        tNext(ModNum) = time + 1
+        tNext(ModNum) = time + 1.0D0  !start the next day
 cccz initialize to zero
         do i=1,NumNPD
           Qautoirrig(i)=0.0D0
@@ -96,7 +98,7 @@ C TODO need to check code this was partially merged between the gas exchange and
            do k=1, NumBp
             i=KXB(k)
             If(abs(CodeW(i)).eq.4) then
-             if (Q(i).lt.0) then 
+             if (Q(i).le.0) then 
               CodeW(i)=4
 cccz since we treat auto-irrigation as rainfall, we directly change the varbw terms
 cccz so varbw_air will be rainfall+autoirrigation
