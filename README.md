@@ -110,8 +110,21 @@ This interface supports the most recent GLYCIM version.
 
 | Date                      | Description                                                                               |
 | ------------------------- | ----------------------------------------------------------------------------------------- |
- 12/2/2026                  |  corrected G03 velocity headers to match vz,vx output order
- 12/2/2026                  |   changed G05 potential soil evaporation to use varbw_air(:,2)
+|	12/16/2026	|	had to remove DayofYear from declaration - it is in public	|
+|	12/16/2026	|	modified time loop to not execute first step made doy from dec31 made tmin max of 2C	|
+|	12/16/2026	|	updated looping for hourly and daily steps to fix error with day boundary time	|
+|	12/16/2026	|	added a carriage return	|	|
+|	12/15/2026	|	fixed   wrong order of time in call statements, removed debugging code and used dnnit for operations on time -now syn...	|
+|	12/4/2026	|	fixed MW for N20	|
+|	12/3/2026	|	line format changes	|
+|	12/3/2026	|	removed unnessesary variables (ones that were duplicated) revised some variable names and carried out calculations fo...	|
+|	12/3/2026	|	Found an instance of using JDAY instead of the correct DayofYear	|
+|	12/3/2026	|	set condition for h_pond to be 0 when soil returns to unsat conditions	|
+|	12/3/2026	|	zeroed out some runoff variables when boundary conditions are updated	|
+|	12/3/2026	|	fixed initialization of qAct()=0  declared additional real*8 variables	|
+|	12/2/2026	|	cleaning up extra variables. fixed error wher label fo Vz and Vx was reversed	|
+| 12/2/2026                  |  corrected G03 velocity headers to match vz,vx output order
+| 12/2/2026                  |   changed G05 potential soil evaporation to use varbw_air(:,2)
 
 
 ***
