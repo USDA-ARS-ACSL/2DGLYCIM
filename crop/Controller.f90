@@ -14,7 +14,7 @@
 	 
   
    Write(*,*)'************************ GLYCIM ***********************'  
-   Write(*,*)'*                    Version 9.1.1                    *'  
+   Write(*,*)'*         Version 9.1.2  11/16/2026                  *'  
    Write(*,*)'*                                                     *'  
    Write(*,*)'*  A DYNAMIC SIMULATOR FOR SOYBEAN CROPS ORIGINALLY   *'  
    Write(*,*)'*  CREATED BY BASIL ACOCK AND SUBSEQUENTLY IMPROVED   *'  
