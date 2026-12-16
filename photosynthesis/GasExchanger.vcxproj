@@ -35,25 +35,25 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Source\Controller.h" />
-    <ClInclude Include="Source\Crop.h" />
-    <ClInclude Include="Source\framework.h" />
-    <ClInclude Include="Source\gas exchange new.h" />
-    <ClInclude Include="Source\initInfo.h" />
-    <ClInclude Include="Source\pch.h" />
-    <ClInclude Include="Source\radtrans.h" />
-    <ClInclude Include="Source\solar.h" />
-    <ClInclude Include="Source\weather.h" />
+    <ClInclude Include="DLL_Source\Controller.h" />
+    <ClInclude Include="DLL_Source\Crop.h" />
+    <ClInclude Include="DLL_Source\framework.h" />
+    <ClInclude Include="DLL_Source\gas exchange new.h" />
+    <ClInclude Include="DLL_Source\initInfo.h" />
+    <ClInclude Include="DLL_Source\pch.h" />
+    <ClInclude Include="DLL_Source\radtrans.h" />
+    <ClInclude Include="DLL_Source\solar.h" />
+    <ClInclude Include="DLL_Source\weather.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source\Controller.cpp" />
-    <ClCompile Include="Source\Crop.cpp" />
-    <ClCompile Include="Source\gas exchange new.cpp" />
-    <ClCompile Include="Source\initInfo.cpp" />
-    <ClCompile Include="Source\pch.cpp" />
-    <ClCompile Include="Source\radtrans.cpp" />
-    <ClCompile Include="Source\solar.cpp" />
-    <ClCompile Include="Source\weather.cpp" />
+    <ClCompile Include="DLL_Source\Controller.cpp" />
+    <ClCompile Include="DLL_Source\Crop.cpp" />
+    <ClCompile Include="DLL_Source\gas exchange new.cpp" />
+    <ClCompile Include="DLL_Source\initInfo.cpp" />
+    <ClCompile Include="DLL_Source\pch.cpp" />
+    <ClCompile Include="DLL_Source\radtrans.cpp" />
+    <ClCompile Include="DLL_Source\solar.cpp" />
+    <ClCompile Include="DLL_Source\weather.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

@@ -40,7 +40,7 @@
 		</Configuration>
 		<Configuration Name="Debug|x64" UseCompiler="ifxCompiler" DeleteExtensionsOnClean="*.obj;*.mod;*.pdb;*.asm;*.map;*.dyn;*.dpi;*.tmp;*.log;*.ilk;*.exe;$(TargetPath)">
 			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" Optimization="optimizeDisabled" Preprocess="preprocessYes" PreprocessorDefinitions="_DEBUG" WarnTruncateSource="true" LocalSavedScalarsZero="true" InitArrays="true" RoundFloatingPointResults="true" CallingConvention="callConventionCVF" ModulePath="$(INTDIR)\" ObjectFile="$(INTDIR)\" AssemblerListingLocation="$(INTDIR)/" Traceback="true" NullPointerCheck="true" BoundsCheck="true" ArrayShapeCheck="true" UninitializedVariablesCheck="true" StackFrameCheck="true" RuntimeLibrary="rtMultiThreadedDebug" WarnArgMismatch="true"/>
-			<Tool Name="VFLinkerTool" Version="1.14" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" AssemblyDebug="linkAssemblyDebugFull" SubSystem="subSystemConsole" AdditionalDependencies="&quot;$(SolutionDir)Plant\$(PlatformName)\$(ConfigurationName)\GLYCIM.lib&quot;"/>
+			<Tool Name="VFLinkerTool" Version="1.14" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" AssemblyDebug="linkAssemblyDebugFull" SubSystem="subSystemConsole" AdditionalDependencies="&quot;$(SolutionDir)crop\$(PlatformName)\$(ConfigurationName)\GLYCIM.lib&quot;"/>
 			<Tool Name="VFResourceCompilerTool" PreprocessorDefinitions="_DEBUG" Culture="rcEnglishUS" ResourceOutputFileName="$(INTDIR)/$(InputName).res"/>
 			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64" TypeLibraryName="$(OUTDIR)/2dsoil.tlb"/>
 			<Tool Name="VFCustomBuildTool"/>

@@ -58,7 +58,7 @@ using fractions.
 #include <cmath>
 #include <algorithm>
 #include "solar.h"
-#include "pch.h"
+#include <iostream>
 
 using namespace std;
 
@@ -115,6 +115,7 @@ void CSolar::SetVal(int Day, double Time, double Lat,  double Longi, double Alti
 
 
 	 //by default consider both solar radiation and PFD available
+	SolRad0 = SolRad0 + 0.00001;  //prevent divide by zero issues later
 	SetPARFraction();    // uses tau to set PAR fraction (NIR and PAR)
     SolarRadiation=SolRad0;
     PAR=SolarRadiation*PARFraction;
@@ -190,18 +191,20 @@ void CSolar::SetSolarNoon()
 // DT-March 1 - 2013 changed program to be universally applicable
  {
 
-    double divisor=15.0;
+	double divisor=15.0, std_meridian;
 	double LC, EqTime, Epsil; // LC is longitude correction for solar noon, Wohlfart et al, 2000; Campbell & Norman 1998
 // find offset in degrees from meridian of standard time
 //  LC is a correction for each degree east of a standard meridian
-	LC = (75-Longitude)*1/15;  // standard meridIn for pacific time zone is 120 W, Eastern Time zone : 75W
 
-// this should be more general
-	LC=fmod(Longitude,15);
-	LC=(LC*-1.0)*1/15;; //+4 minutes for each degree east of the standard meridian (0, 15 30, etc) and -4 minutes for each degree west
+// this is now more general
+ //+4 minutes for each degree east of the standard meridian (0, 15 30, etc) and -4 minutes for each degree west
 	// east longitude is positive, west longitude is negative. North latitude is positive
+	//DT - 2026 revised the LC calculation by adding std-meridian to make it more general
+	std_meridian = 15.0 * std::round(Longitude / 15.0);
+	LC = (Longitude - std_meridian) / 15.0;  // standard meridIn for pacific time zone is 120 W, Eastern Time zone : 75W	
+
 	Epsil = DegToRad(279.575 + 0.9856*JDay);
-	EqTime = (-104.7*sin(Epsil)+596.2*sin(2*Epsil)+4.3*sin(3*Epsil)
+		EqTime = (-104.7*sin(Epsil)+596.2*sin(2*Epsil)+4.3*sin(3*Epsil)
 		-12.7*sin(4*Epsil) - 429.3*cos(Epsil)-2.0*cos(2*Epsil)
 		+ 19.3*cos(3*Epsil))/3600;  // Calculating Equation of Time Eq 11.4 in Campbell and Norman (1998)
 	// fixed errors in original version (some components adjusted for radians twice)
@@ -298,7 +301,7 @@ void CSolar::SetPotentialPAR()
 // potential PAR calculations (visible light)
 // According to Weiss and Norman (1985)
 {
-
+	//cout << CosTheta << '   ' << m() << endl;
 	PotentialPARDirect= 600.0*exp(-0.185*m())*CosTheta;
     PotentialPARDiffuse= 0.4*(600.0-PotentialPARDirect)*CosTheta;
 	PotentialPARTotal=PotentialPARDirect+ PotentialPARDiffuse;
