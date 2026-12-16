@@ -20,13 +20,12 @@
           CumulativeNDemand=0.0
         endif
         
-	   PW=PodWt+SeedWt*1.13
+	   PW=PodWt+SEEDWT     !EH: dry seed biomass (0% moisoture in seeds) 
 	   TOPWT = STEMWT + PETWT + (SCPOOL+RSTPCS)*2.5*(STEMWT+PETWT)/SHTWT
 	   LFWT = LEAFWT + (SCPOOL + RSTPCS)*2.5*LEAFWT/SHTWT
 	   ALLWT  = LFWT + TOPWT + PW + ROOTWT + NODWT + ABSDW
-	  ! ADD TO COMPARE AGMIP PROJECT
-	   AWAD = (LFWT + TOPWT + PodWT + SeedWT*1.13 + ROOTWT) * PopArea * 10/1000  !Total ground biomass, dry (with grain)(kg/ha)
-	   CWAD = (LFWT + TOPWT + PodWT + SeedWT*1.13) * PopArea * 10/1000  !Above ground biomass, dry (with grain)(kg/ha)
+	   AWAD = (LFWT + TOPWT + PodWT + SeedWT + ROOTWT) * PopArea * 10/1000  !Total ground biomass, dry (with grain)(kg/ha)
+	   CWAD = (LFWT + TOPWT + PodWT + SeedWT) * PopArea * 10/1000  !Above ground biomass, dry (with grain)(kg/ha)
 	   GWAD = SEEDWT * PopArea * 10/1000								!Grain dry weight (Mg/ha)
 	   PWAD = (PodWT + SeedWT) * PopArea * 10/1000						!Pod biomass (seed + pod shell) (Mg/ha)
 	   LWAD = LEAFWT * PopArea * 10									    !Leaf dry weight (kg/ha)
@@ -46,7 +45,7 @@
 	   LeafNitrogen=LFWT*0.05*1000			  !leaf N content in plant, mg N plant-1
 	   StemNitrogen=TOPWT*0.02*1000			  !Stem N content in plant, mg N plant-1
 	   PodNitrogen=PodWt*0.04*1000			  !Pod N content in plant,  mg N plant-1
-	   SeedNitrogen=SEEDWT*1.13*0.065*1000	  !Seed N content in plant, mg N plant-1
+	   SeedNitrogen=SEEDWT*0.065*1000	      !Seed N content in plant, mg N plant-1
 	   RootNitrogen=ROOTWT*0.025*1000		  !root N content in plant, mg N plant-1
 	   DeadNitrogen=ABSDW*0.05*1000			  !dead N content in plant, mg N plant-1 
 	   PlantNitrogen=LeafNitrogen+StemNitrogen+PodNitrogen  &
