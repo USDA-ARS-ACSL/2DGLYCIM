@@ -120,13 +120,15 @@
       IF (RSTAGE .LT. 0.) THEN
 !wsun calculate DLNGMAX in 2d soil. 
 ! PROGRESS TOWARDS R0 (FLORAL INDUCTION)
+      
+      ! TODO remove the hardcoded value of 173 and use a variable for solstice day
 
          IF (DayOfYear .LT. 173) THEN
 ! BEFORE SOLSTICE
-            DR=(Parm(5)+Parm(6)*(DAYLNG-DLNGMAX))*PERIOD/24.
+            DR=(Parm(5)+Parm(6)*(DAYLNG-DLNGMAX))*PERIOD/24. ! per day
          ELSE
 ! AFTER SOLSTICE
-            DR=(Parm(5)+Parm(7)*(DAYLNG-DLNGMAX))*PERIOD/24.
+            DR=(Parm(5)+Parm(7)*(DAYLNG-DLNGMAX))*PERIOD/24.  !per day
          END IF
          RSTAGE=RSTAGE+DR
          IF (RSTAGE.GT.0.0) THEN
