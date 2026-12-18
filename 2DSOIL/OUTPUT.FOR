@@ -308,8 +308,8 @@ cccz calculation is done, just do an assignment
            if (((DailyOutput.eq.1.and.abs(time-dnint(time)).
      &          lt.0.001*step)).or.(HourlyOutput.eq.1)) then
 
-       iday=int(tOut)
-	 if (DailyOutput.eq.1) iday=nint(tOut)
+       iday=int(tOut+step*.001)
+       if (DailyOutput.eq.1) iday=nint(tOut+step*.001)
 C       
 C this block for writing data       
 C
