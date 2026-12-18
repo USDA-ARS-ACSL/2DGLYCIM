@@ -3,7 +3,7 @@
 *     2DSOIL  - Numerical model of two-dimensional soil environment    *
 *                           for field crops with soybean model		 *
 *																	 *
-*						 Release 3.1.3.1  9/18/2026 			     *
+*						 Release 3.1.4.6  9/18/2026 			     *
 *||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||*
 	!DEC$ ATTRIBUTES DLLIMPORT:: Crop
       

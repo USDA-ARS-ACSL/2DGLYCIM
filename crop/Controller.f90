@@ -14,7 +14,8 @@
 	 
   
    Write(*,*)'************************ GLYCIM ***********************'  
-   Write(*,*)'*         Version 9.1.2  11/16/2026                  *'  
+   Write(*,*)'*  GLYCIM Version 9.1.3  12/18/2026                   *'  
+   Write(*,*)'*  2DSOIL Version 3.1.4.6  12/18/2026                 *'
    Write(*,*)'*                                                     *'  
    Write(*,*)'*  A DYNAMIC SIMULATOR FOR SOYBEAN CROPS ORIGINALLY   *'  
    Write(*,*)'*  CREATED BY BASIL ACOCK AND SUBSEQUENTLY IMPROVED   *'  
@@ -24,8 +25,7 @@
    Write(*,*)'*    FARQUHAR PHOTOSYNTHESIS MODEL BY                 *'
    write(*,*)'*    BY WENGUANG SUN                                  *'
    Write(*,*)'*  USDA-ARS,ADAPTIVE CROPPING SYSTEMS LABORATORY      *'  
-   Write(*,*)'*  BELTSVILLE, MD  20705.   TEL:(301)504-5872         *'
-   write(*,*)'*                                                     *'   
+   Write(*,*)'*  BELTSVILLE, MD  20705.   TEL:(301)504-5872         *'  
    Write(*,*)'*******************************************************'
    
    !Read variety file 
