@@ -357,7 +357,7 @@ cccz and make initialization
         k=SurfNodeNodeIndexH(n)           ! NumP based indices
 	  
   
-        if(hNew(n).le.0.0) then
+        if(hNew(k).le.0.0) then
           h_pond(n)=0.0					! initialize to 0 here if the soil becomes unsaturated. then the module will not 								! calculate runoff
           h_pond_temp(n)=0.0
           RunoffRight_Efflux=0.0
@@ -456,7 +456,7 @@ cccz because it either lower than current point, or its left point.
             if(slopeCoord(k,2).ge.slopeCoord(k+1,2).or.
      &        BaseLeft.gt.slopeCoord(k+1,2)) then
             else
-cccz if "if condition" is true, k+1 ìmaybeî a local bounday for pools
+cccz if "if condition" is true, k+1 ‚Äúmaybe‚Äù a local bounday for pools
 cccz but the pool now is so large that it can already pass the k+1 and 
 cccz go left further
 cccz so k+1 is not the left boundary of the pool we want
