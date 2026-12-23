@@ -40,7 +40,7 @@
 		</Configuration>
 		<Configuration Name="Release|x64" UseCompiler="ifxCompiler" ConfigurationType="typeDynamicLibrary">
 			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" Optimization="optimizeMinSpace" FavorSizeOrSpeed="favorSpeed" BufferedIO="true" LocalSavedScalarsZero="true" InitArrays="true" FloatingPointModel="precise" RoundFloatingPointResults="true" FlushDenormalResultsToZero="true" CallingConvention="callConventionCVF" Traceback="true" BoundsCheck="true" UninitializedVariablesCheck="true" StackFrameCheck="true" RuntimeLibrary="rtMultiThreadedDebug"/>
-			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" SubSystem="subSystemWindows" LinkDLL="true" AdditionalDependencies="&quot;$(SolutionDir)Photosynthesis\$(PlatformName)\$(ConfigurationName)\GLYCIM_GasEx.lib&quot;"/>
+			<Tool Name="VFLinkerTool" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" GenerateDebugInformation="true" SubSystem="subSystemWindows" LinkDLL="true" AdditionalDependencies="&quot;$(SolutionDir)Photosynthesis\$(PlatformName)\$(ConfigurationName)\GLYCIM_GasEx.lib&quot;  &quot;$(SolutionDir)2DSoil\$(PlatformName)\$(ConfigurationName)\2DGLYCIM.lib&quot;"/>
 			<Tool Name="VFResourceCompilerTool"/>
 			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64"/>
 			<Tool Name="VFCustomBuildTool"/>
@@ -96,10 +96,8 @@
 	</Configurations>
 	<Files>
 		<Filter Name="Header Files" Filter="fi;fd">
-			<File RelativePath=".\Common.h">
-			</File>
-			<File RelativePath=".\Plant_common.f90">
-			</File>
+			<File RelativePath=".\Common.h"/>
+			<File RelativePath=".\Plant_common.f90"/>
 		</Filter>
 		<Filter Name="Resource Files" Filter="rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe">
 			<File RelativePath=".\Glycim.rc"/>
@@ -109,14 +107,12 @@
 			<File RelativePath=".\Controller.f90"/>
 			<File RelativePath=".\Crop.f90"/>
 			<File RelativePath=".\Development.f90"/>
-			<File RelativePath=".\gas exchange.f90">
-			</File>
+			<File RelativePath=".\gas exchange.f90"/>
 			<File RelativePath=".\Math.f90"/>
 			<File RelativePath=".\Nitrogen.f90"/>
 			<File RelativePath=".\Nodule.f90"/>
 			<File RelativePath=".\Output.f90"/>
-			<File RelativePath=".\Plant.f90">
-			</File>
+			<File RelativePath=".\Plant.f90"/>
 			<File RelativePath=".\Pri_Init.f90"/>
 			<File RelativePath=".\Root.f90"/>
 			<File RelativePath=".\Shoot.f90"/>

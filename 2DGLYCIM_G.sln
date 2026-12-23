@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.9.34723.18
+# Visual Studio Version 18
+VisualStudioVersion = 18.8.12023.21 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{6989167D-11E4-40FE-8C1A-2192A86A7E90}") = "2dglycim", "2DSOIL\2dglycim.vfproj", "{05500875-9B63-45CA-B7D6-FD6A5240ED1A}"
 	ProjectSection(ProjectDependencies) = postProject

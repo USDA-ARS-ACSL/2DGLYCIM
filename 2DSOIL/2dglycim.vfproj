@@ -51,7 +51,7 @@
 		</Configuration>
 		<Configuration Name="Release|x64" UseCompiler="ifxCompiler" DeleteExtensionsOnClean="*.obj;*.mod;*.pdb;*.asm;*.map;*.dyn;*.dpi;*.tmp;*.log;*.ilk;*.exe;$(TargetPath)">
 			<Tool Name="VFFortranCompilerTool" SuppressStartupBanner="true" DebugInformationFormat="debugEnabled" BufferedIO="true" Preprocess="preprocessYes" LocalSavedScalarsZero="true" InitArrays="true" FloatingPointModel="precise" FloatingPointSpeculation="fpSpeculationSafe" CallingConvention="callConventionCVF" ModulePath="$(INTDIR)/" ObjectFile="$(INTDIR)/" AssemblerListingLocation="$(INTDIR)/" RuntimeLibrary="rtMultiThreadedDebug"/>
-			<Tool Name="VFLinkerTool" OutputFile="$(OUTDIR)/$(TargetName)$(TargetExt)" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" ProgramDatabaseFile="$(OUTDIR)/2dsoil.pdb" SubSystem="subSystemConsole" AdditionalDependencies="&quot;$(SolutionDir)Plant\$(PlatformName)\$(ConfigurationName)\GLYCIM.lib&quot;"/>
+			<Tool Name="VFLinkerTool" OutputFile="$(OUTDIR)/$(TargetName)$(TargetExt)" LinkIncremental="linkIncrementalNo" SuppressStartupBanner="true" ProgramDatabaseFile="$(OUTDIR)/2dsoil.pdb" SubSystem="subSystemConsole" AdditionalDependencies="&quot;$(SolutionDir)crop\$(PlatformName)\$(ConfigurationName)\GLYCIM.lib&quot;"/>
 			<Tool Name="VFResourceCompilerTool" PreprocessorDefinitions="NDEBUG" Culture="rcEnglishUS" ResourceOutputFileName="$(INTDIR)/$(InputName).res"/>
 			<Tool Name="VFMidlTool" SuppressStartupBanner="true" TargetEnvironment="midlTargetAMD64" TypeLibraryName="$(OUTDIR)/2dsoil.tlb"/>
 			<Tool Name="VFCustomBuildTool"/>
@@ -128,7 +128,8 @@
 			<File RelativePath=".\2DGlycim.rc"/>
 		</Filter>
 		<Filter Name="Source Files" Filter="cpp;c;cxx;rc;def;r;odl;idl;hpj;bat;f90;for;f;fpp">
-			<File RelativePath=".\2DGLYCIM.FOR"/>
+			<File RelativePath=".\2DGLYCIM.FOR">
+			</File>
 			<File RelativePath=".\AutoIrrigate.for">
 				<FileConfiguration Name="Dennis_Dbg|x64">
 					<Tool Name="VFFortranCompilerTool" AssemblerOutput="asmListingNone"/>
